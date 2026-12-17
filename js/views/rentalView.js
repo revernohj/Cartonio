@@ -15,6 +15,8 @@ export class RentalView {
     this.endDateInput = document.querySelector("#end-date");
     this.renterNameInput = document.querySelector("#renter-name");
     this.estimatorDriverInput = document.querySelector("#estimator-with-driver");
+    this.estimateLoading = document.querySelector("#estimate-loading");
+    this.fleetLoading = document.querySelector("#fleet-loading");
     this.currencyFormatter = new Intl.NumberFormat("en-PH", {
       style: "currency",
       currency: "PHP",
@@ -41,6 +43,11 @@ export class RentalView {
   }
 
   populateVehicleOptions(vehicles) {
+    this.vehicleSelect.replaceChildren();
+    const prompt = document.createElement("option");
+    prompt.value = "";
+    prompt.textContent = "Choose a vehicle";
+    this.vehicleSelect.append(prompt);
     vehicles.forEach(({ id, name, category, available }) => {
       const option = document.createElement("option");
       option.value = String(id);
@@ -123,6 +130,27 @@ export class RentalView {
     this.estimatorErrors.hidden = true;
     this.estimatorErrors.replaceChildren();
     this.estimateSummary.hidden = true;
+  }
+
+  showLoadingEstimate() {
+    this.estimateLoading.hidden = false;
+  }
+
+  hideLoadingEstimate() {
+    this.estimateLoading.hidden = true;
+  }
+
+  showLoadingFleet() {
+    if (this.fleetLoading) this.fleetLoading.hidden = false;
+  }
+
+  hideLoadingFleet() {
+    if (this.fleetLoading) this.fleetLoading.hidden = true;
+  }
+
+  showFleetError(message) {
+    this.fleetContainer.innerHTML =
+      `<p class="empty-state">${message} Showing the locally cached fallback fleet.</p>`;
   }
 
   showEstimate({ vehicle, startDateStr, endDateStr, estimate }) {

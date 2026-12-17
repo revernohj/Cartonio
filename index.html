@@ -53,6 +53,7 @@
         <button class="filter-button" type="button" data-category="Four-Wheels" aria-pressed="false">Four-Wheels</button>
       </div>
 
+      <p id="fleet-loading" class="fleet-loading" role="status" hidden>Loading vehicles...</p>
       <div class="fleet-grid" id="fleet-container" aria-live="polite">
         <!-- Vehicle cards are rendered here by the Rental View. -->
       </div>
@@ -94,6 +95,7 @@
           <button class="button button-primary estimator-submit" type="submit">Calculate estimate</button>
         </form>
 
+        <p id="estimate-loading" class="estimate-loading" role="status" hidden>Calculating estimate...</p>
         <div id="estimator-errors" class="estimator-errors" role="alert" hidden></div>
         <div id="estimate-summary" class="estimate-summary" aria-live="polite" hidden>
           <p id="estimate-dates" class="estimate-dates"></p>
@@ -127,7 +129,7 @@
     <div class="container footer-content">
       <a class="brand brand-footer" href="#home">Cartonio<span>.</span></a>
       <p>Local rides. Mati-sized adventures.</p>
-      <small>&copy; <span id="current-year"></span> Cartonio. Activity 4 demo.</small>
+      <small>&copy; <span id="current-year"></span> Cartonio. Activity 5 demo.</small>
     </div>
   </footer>
 </body>

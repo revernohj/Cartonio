@@ -5,7 +5,9 @@ import {
   calculateDailyRate,
   calculateRentalEstimate,
   getLocalDateString,
-  validateRentalInput
+  validateRentalInput,
+  fetchVehicles,
+  fetchEstimate
 } from "../models/rentalModel.js";
 
 export class RentalController {
@@ -14,12 +16,27 @@ export class RentalController {
     this.view = view;
   }
 
-  init() {
+  async init() {
     this.view.populateVehicleOptions(this.model.vehicles);
     this.view.setStartDateMinimum(getLocalDateString(new Date()));
     this.view.setFooterYear(new Date().getFullYear());
     this.renderFleet();
     this.bindEvents();
+    await this.loadFleet();
+  }
+
+  async loadFleet() {
+    this.view.showLoadingFleet();
+    try {
+      const vehicles = await fetchVehicles("All");
+      this.model.vehicles = vehicles;
+      this.view.populateVehicleOptions(vehicles);
+      this.renderFleet();
+    } catch (error) {
+      this.view.showFleetError(error.message);
+    } finally {
+      this.view.hideLoadingFleet();
+    }
   }
 
   renderFleet() {
@@ -55,15 +72,15 @@ export class RentalController {
 
     this.view.estimatorForm.addEventListener("submit", (event) => {
       event.preventDefault();
-      this.processEstimate();
+      void this.processEstimate();
     });
 
     this.view.estimatorForm.addEventListener("change", () => {
-      if (!this.view.estimateSummary.hidden) this.processEstimate();
+      if (!this.view.estimateSummary.hidden) void this.processEstimate();
     });
   }
 
-  processEstimate() {
+  async processEstimate() {
     this.view.clearResults();
     const input = this.view.readEstimatorInput();
     const { errors, vehicle } = validateRentalInput(
@@ -77,7 +94,25 @@ export class RentalController {
       return;
     }
 
-    const estimate = calculateRentalEstimate({ ...input, vehicle });
-    this.view.showEstimate({ vehicle, ...input, estimate });
+    this.view.showLoadingEstimate();
+    try {
+      const result = await fetchEstimate({
+        vehicleId: input.vehicleId,
+        startDate: input.startDateStr,
+        endDate: input.endDateStr,
+        withDriver: input.withDriver,
+        renterName: input.renterName
+      });
+      this.view.showEstimate({
+        vehicle: result.vehicle,
+        startDateStr: result.startDate,
+        endDateStr: result.endDate,
+        estimate: result.estimate
+      });
+    } catch (error) {
+      this.view.showValidationErrors(error.errors || [error.message]);
+    } finally {
+      this.view.hideLoadingEstimate();
+    }
   }
 }

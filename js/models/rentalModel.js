@@ -98,3 +98,25 @@ export class RentalModel {
     return this.cardDriverState.get(Number(vehicleId)) ?? false;
   }
 }
+
+export async function fetchVehicles(category = "All") {
+  const response = await fetch(`/api/vehicles?category=${encodeURIComponent(category)}`);
+  if (!response.ok) throw new Error("The vehicle list could not be loaded.");
+  const data = await response.json();
+  return data.vehicles;
+}
+
+export async function fetchEstimate(input) {
+  const response = await fetch("/api/estimates", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input)
+  });
+  const data = await response.json();
+  if (!response.ok) {
+    const error = new Error(data.message || "The estimate could not be calculated.");
+    error.errors = data.errors || [error.message];
+    throw error;
+  }
+  return data;
+}

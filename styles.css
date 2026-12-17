@@ -477,6 +477,13 @@ a:focus-visible {
   background: #fff7f4;
 }
 
+.fleet-loading,
+.estimate-loading {
+  margin: 12px 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
 .estimator-errors ul {
   margin: 0;
   padding-left: 20px;
