@@ -24,11 +24,15 @@ export class RentalController {
 
   renderFleet() {
     this.view.renderFilterState(this.model.activeCategory);
-    this.view.renderVehicles(
-      this.model.getFilteredVehicles(),
-      (vehicleId) => this.model.getCardDriverState(vehicleId),
-      calculateDailyRate
-    );
+    const vehicles = this.model.getFilteredVehicles().map((vehicle) => {
+      const withDriver = this.model.getCardDriverState(vehicle.id);
+      return {
+        ...vehicle,
+        withDriver,
+        displayDailyRate: calculateDailyRate(vehicle, withDriver)
+      };
+    });
+    this.view.renderVehicles(vehicles);
   }
 
   bindEvents() {
@@ -57,13 +61,10 @@ export class RentalController {
     this.view.estimatorForm.addEventListener("change", () => {
       if (!this.view.estimateSummary.hidden) this.processEstimate();
     });
-
-    this.view.estimatorForm.addEventListener("input", (event) => {
-      if (event.target.type === "text" && !this.view.estimateSummary.hidden) this.processEstimate();
-    });
   }
 
   processEstimate() {
+    this.view.clearResults();
     const input = this.view.readEstimatorInput();
     const { errors, vehicle } = validateRentalInput(
       input,
@@ -73,7 +74,6 @@ export class RentalController {
 
     if (errors.length > 0) {
       this.view.showValidationErrors(errors);
-      this.view.estimateSummary.hidden = true;
       return;
     }
 

@@ -71,21 +71,21 @@
         <form class="estimator-form" id="estimator-form" novalidate>
           <div class="form-field">
             <label for="renter-name">Renter name</label>
-            <input id="renter-name" name="renterName" type="text" autocomplete="name" placeholder="Your name">
+            <input id="renter-name" name="renterName" type="text" autocomplete="name" placeholder="Your name" aria-describedby="estimator-errors">
           </div>
           <div class="form-field">
             <label for="estimator-vehicle">Vehicle</label>
-            <select id="estimator-vehicle" name="vehicleId">
+            <select id="estimator-vehicle" name="vehicleId" aria-describedby="estimator-errors">
               <option value="">Choose a vehicle</option>
             </select>
           </div>
           <div class="form-field">
             <label for="start-date">Start date</label>
-            <input id="start-date" name="startDate" type="date">
+            <input id="start-date" name="startDate" type="date" aria-describedby="estimator-errors">
           </div>
           <div class="form-field">
             <label for="end-date">End date</label>
-            <input id="end-date" name="endDate" type="date">
+            <input id="end-date" name="endDate" type="date" aria-describedby="estimator-errors">
           </div>
           <label class="estimator-driver">
             <input id="estimator-with-driver" name="withDriver" type="checkbox">
@@ -127,7 +127,7 @@
     <div class="container footer-content">
       <a class="brand brand-footer" href="#home">Cartonio<span>.</span></a>
       <p>Local rides. Mati-sized adventures.</p>
-      <small>&copy; <span id="current-year"></span> Cartonio. Activity 3 demo.</small>
+      <small>&copy; <span id="current-year"></span> Cartonio. Activity 4 demo.</small>
     </div>
   </footer>
 </body>

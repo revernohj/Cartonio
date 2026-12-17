@@ -1,5 +1,5 @@
 // VIEW: owns DOM queries, markup creation, and Intl display formatting.
-// The View never changes model state or contains pricing calculations.
+// The View changes only presentation state; it does not hold or mutate model state.
 
 export class RentalView {
   constructor() {
@@ -57,15 +57,14 @@ export class RentalView {
     });
   }
 
-  renderVehicles(vehicles, getCardDriverState, calculateDailyRate) {
+  renderVehicles(vehicles) {
     if (vehicles.length === 0) {
       this.fleetContainer.innerHTML = '<p class="empty-state">No vehicles are listed in this category yet.</p>';
       return;
     }
 
     this.fleetContainer.innerHTML = vehicles.map((vehicle) => {
-      const withDriver = getCardDriverState(vehicle.id);
-      const totalRate = calculateDailyRate(vehicle, withDriver);
+      const { withDriver = false, displayDailyRate } = vehicle;
       return `
         <article class="vehicle-card" data-vehicle-id="${vehicle.id}">
           <div class="vehicle-art" aria-hidden="true"><span>${vehicle.icon}</span></div>
@@ -85,7 +84,7 @@ export class RentalView {
             </label>
             <div class="price-row">
               <span class="price-label">Daily rate <span class="drive-mode">${withDriver ? "with driver" : "self-drive"}</span></span>
-              <span class="price">${this.formatCurrency(totalRate)}<span class="price-label"> / day</span></span>
+              <span class="price">${this.formatCurrency(displayDailyRate)}<span class="price-label"> / day</span></span>
             </div>
           </div>
         </article>`;
@@ -117,6 +116,7 @@ export class RentalView {
     });
     this.estimatorErrors.replaceChildren(list);
     this.estimatorErrors.hidden = false;
+    this.estimateSummary.hidden = true;
   }
 
   clearResults() {
@@ -127,6 +127,7 @@ export class RentalView {
 
   showEstimate({ vehicle, startDateStr, endDateStr, estimate }) {
     this.estimatorErrors.hidden = true;
+    this.estimatorErrors.replaceChildren();
     this.estimateDates.textContent =
       `${this.formatDate(startDateStr)} – ${this.formatDate(endDateStr)} · ${estimate.days} ${estimate.days === 1 ? "day" : "days"}`;
 

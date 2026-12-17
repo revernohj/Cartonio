@@ -440,6 +440,13 @@ a:focus-visible {
   font: inherit;
 }
 
+.form-field input:focus-visible,
+.form-field select:focus-visible {
+  border-color: var(--teal);
+  outline: 3px solid rgba(232, 136, 104, 0.55);
+  outline-offset: 2px;
+}
+
 .estimator-driver {
   display: flex;
   align-items: center;
