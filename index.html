@@ -6,7 +6,7 @@
   <meta name="description" content="Explore local vehicle rentals for your Mati City adventures with Cartonio.">
   <title>Cartonio | Mati City Vehicle Rentals</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -54,7 +54,51 @@
       </div>
 
       <div class="fleet-grid" id="fleet-container" aria-live="polite">
-        <!-- Vehicle cards are rendered here by app.js. -->
+        <!-- Vehicle cards are rendered here by the Rental View. -->
+      </div>
+    </section>
+
+    <section class="estimator-section section" id="estimator">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Plan your rental</p>
+            <h2>Rental estimator</h2>
+          </div>
+          <p>Compare your vehicle, dates, and optional daily driver fee.</p>
+        </div>
+
+        <form class="estimator-form" id="estimator-form" novalidate>
+          <div class="form-field">
+            <label for="renter-name">Renter name</label>
+            <input id="renter-name" name="renterName" type="text" autocomplete="name" placeholder="Your name">
+          </div>
+          <div class="form-field">
+            <label for="estimator-vehicle">Vehicle</label>
+            <select id="estimator-vehicle" name="vehicleId">
+              <option value="">Choose a vehicle</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="start-date">Start date</label>
+            <input id="start-date" name="startDate" type="date">
+          </div>
+          <div class="form-field">
+            <label for="end-date">End date</label>
+            <input id="end-date" name="endDate" type="date">
+          </div>
+          <label class="estimator-driver">
+            <input id="estimator-with-driver" name="withDriver" type="checkbox">
+            <span>Include a daily driver</span>
+          </label>
+          <button class="button button-primary estimator-submit" type="submit">Calculate estimate</button>
+        </form>
+
+        <div id="estimator-errors" class="estimator-errors" role="alert" hidden></div>
+        <div id="estimate-summary" class="estimate-summary" aria-live="polite" hidden>
+          <p id="estimate-dates" class="estimate-dates"></p>
+          <dl id="estimate-breakdown" class="estimate-breakdown"></dl>
+        </div>
       </div>
     </section>
 
@@ -83,7 +127,7 @@
     <div class="container footer-content">
       <a class="brand brand-footer" href="#home">Cartonio<span>.</span></a>
       <p>Local rides. Mati-sized adventures.</p>
-      <small>&copy; <span id="current-year"></span> Cartonio. Activity 1 demo.</small>
+      <small>&copy; <span id="current-year"></span> Cartonio. Activity 3 demo.</small>
     </div>
   </footer>
 </body>
