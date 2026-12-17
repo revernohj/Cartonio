@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore local vehicle rentals for your Mati City adventures with Cartonio.">
+  <title>Cartonio | Mati City Vehicle Rentals</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Cartonio home">Cartonio<span>.</span></a>
+      <div class="nav-links">
+        <a href="#fleet">Fleet</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#about">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <p class="eyebrow">Your Mati ride, your way</p>
+        <h1>See more of Mati.<br><span>Get there your way.</span></h1>
+        <p class="hero-copy">
+          Find a ride for a beach day at Dahican, a visit to the Sleeping Dinosaur,
+          or a relaxed trip around Mati City. Compare local options and choose
+          self-drive or a ride with a driver.
+        </p>
+        <a class="button button-primary" href="#fleet">Explore the fleet <span aria-hidden="true">↓</span></a>
+        <p class="hero-note">Local rides for coastlines, city stops, and everything in between.</p>
+      </div>
+      <div class="hero-sun" aria-hidden="true"></div>
+    </section>
+
+    <section class="fleet-section section container" id="fleet">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Find your ride</p>
+          <h2>Explore the fleet</h2>
+        </div>
+        <p>Choose a vehicle that fits your plans and your group.</p>
+      </div>
+
+      <div class="filter-list" role="group" aria-label="Filter vehicles by category">
+        <button class="filter-button is-active" type="button" data-category="All" aria-pressed="true">All</button>
+        <button class="filter-button" type="button" data-category="Motorcycle" aria-pressed="false">Motorcycle</button>
+        <button class="filter-button" type="button" data-category="Bao-Bao" aria-pressed="false">Bao-Bao</button>
+        <button class="filter-button" type="button" data-category="E-Bike" aria-pressed="false">E-Bike</button>
+        <button class="filter-button" type="button" data-category="Four-Wheels" aria-pressed="false">Four-Wheels</button>
+      </div>
+
+      <div class="fleet-grid" id="fleet-container" aria-live="polite">
+        <!-- Vehicle cards are rendered here by app.js. -->
+      </div>
+    </section>
+
+    <section class="how-section section" id="how-it-works">
+      <div class="container how-content">
+        <div>
+          <p class="eyebrow">Simple as a sea breeze</p>
+          <h2>How it works</h2>
+        </div>
+        <ol class="steps-list">
+          <li><span>01</span><div><h3>Pick your ride</h3><p>Browse local vehicles and filter by the kind of trip you have in mind.</p></div></li>
+          <li><span>02</span><div><h3>Choose your drive</h3><p>Compare the self-drive rate with the daily rate including a driver.</p></div></li>
+          <li><span>03</span><div><h3>Plan your Mati day</h3><p>Choose a ride that suits your group and get ready to explore.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="about-section section container" id="about">
+      <p class="eyebrow">Made for Mati City</p>
+      <h2>More freedom to find your own coast.</h2>
+      <p>Cartonio brings local vehicle options together in one place, so exploring Mati—from Subangan Museum to the Baywalk—can start with a clearer choice.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <a class="brand brand-footer" href="#home">Cartonio<span>.</span></a>
+      <p>Local rides. Mati-sized adventures.</p>
+      <small>&copy; <span id="current-year"></span> Cartonio. Activity 1 demo.</small>
+    </div>
+  </footer>
+</body>
+</html>
