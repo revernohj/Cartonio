@@ -4,6 +4,11 @@
 export class RentalView {
   constructor() {
     this.fleetContainer = document.querySelector("#fleet-container");
+    this.renterOnlySections = [
+      document.querySelector("#fleet"),
+      document.querySelector("#estimator")
+    ];
+    this.renterNavigationLinks = [...document.querySelectorAll('a[href="#fleet"]')];
     this.filterButtons = [...document.querySelectorAll(".filter-button")];
     this.vehicleSelect = document.querySelector("#estimator-vehicle");
     this.estimatorForm = document.querySelector("#estimator-form");
@@ -17,6 +22,29 @@ export class RentalView {
     this.estimatorDriverInput = document.querySelector("#estimator-with-driver");
     this.estimateLoading = document.querySelector("#estimate-loading");
     this.fleetLoading = document.querySelector("#fleet-loading");
+    this.accountLayout = document.querySelector(".account-layout");
+    this.loginForm = document.querySelector("#login-form");
+    this.loginEmailInput = document.querySelector("#login-email");
+    this.loginPasswordInput = document.querySelector("#login-password");
+    this.loginMessage = document.querySelector("#login-message");
+    this.renterDashboard = document.querySelector("#renter-dashboard");
+    this.renterDashboardTitle = document.querySelector("#renter-dashboard-title");
+    this.renterDashboardMessage = document.querySelector("#renter-dashboard-message");
+    this.renterLogoutButton = document.querySelector("#logout-button");
+    this.renterBookingsList = document.querySelector("#renter-bookings-list");
+    this.renterBookingsLoading = document.querySelector("#renter-bookings-loading");
+    this.staffDashboard = document.querySelector("#staff-dashboard");
+    this.staffDashboardTitle = document.querySelector("#staff-dashboard-title");
+    this.staffDashboardMessage = document.querySelector("#staff-dashboard-message");
+    this.staffLogoutButton = document.querySelector("#staff-logout-button");
+    this.staffBookingsList = document.querySelector("#staff-bookings-list");
+    this.staffBookingsLoading = document.querySelector("#staff-bookings-loading");
+    this.staffFleetList = document.querySelector("#staff-fleet-list");
+    this.requestBookingButton = document.querySelector("#request-booking");
+    this.bookingLoginHint = document.querySelector("#booking-login-hint");
+    this.bookingMessage = document.querySelector("#booking-message");
+    this.currentUser = null;
+    this.hasEstimate = false;
     this.currencyFormatter = new Intl.NumberFormat("en-PH", {
       style: "currency",
       currency: "PHP",
@@ -74,7 +102,10 @@ export class RentalView {
       const { withDriver = false, displayDailyRate } = vehicle;
       return `
         <article class="vehicle-card" data-vehicle-id="${vehicle.id}">
-          <div class="vehicle-art" aria-hidden="true"><span>${vehicle.icon}</span></div>
+          <div class="vehicle-art">
+            <img class="vehicle-photo" src="${vehicle.image}" alt="${vehicle.name}" loading="lazy" decoding="async">
+            <span class="vehicle-art-fallback" aria-hidden="true" hidden>${vehicle.icon}</span>
+          </div>
           <div class="vehicle-content">
             <div class="vehicle-topline">
               <h3>${vehicle.name}</h3>
@@ -96,6 +127,13 @@ export class RentalView {
           </div>
         </article>`;
     }).join("");
+
+    this.fleetContainer.querySelectorAll(".vehicle-photo").forEach((image) => {
+      image.addEventListener("error", () => {
+        image.hidden = true;
+        image.nextElementSibling.hidden = false;
+      }, { once: true });
+    });
   }
 
   updateCardDriverPrice(card, withDriver, totalRate) {
@@ -130,6 +168,10 @@ export class RentalView {
     this.estimatorErrors.hidden = true;
     this.estimatorErrors.replaceChildren();
     this.estimateSummary.hidden = true;
+    this.requestBookingButton.hidden = true;
+    this.bookingLoginHint.hidden = true;
+    this.bookingMessage.textContent = "";
+    this.hasEstimate = false;
   }
 
   showLoadingEstimate() {
@@ -149,8 +191,10 @@ export class RentalView {
   }
 
   showFleetError(message) {
-    this.fleetContainer.innerHTML =
-      `<p class="empty-state">${message} Showing the locally cached fallback fleet.</p>`;
+    const notice = document.createElement("p");
+    notice.className = "empty-state";
+    notice.textContent = `${message} Showing the locally cached fallback fleet.`;
+    this.fleetContainer.prepend(notice);
   }
 
   showEstimate({ vehicle, startDateStr, endDateStr, estimate }) {
@@ -180,6 +224,180 @@ export class RentalView {
       this.estimateBreakdown.append(row);
     });
     this.estimateSummary.hidden = false;
+    this.requestBookingButton.hidden = false;
+    this.bookingLoginHint.hidden = Boolean(this.currentUser);
+    this.bookingMessage.textContent = "";
+    this.hasEstimate = true;
+  }
+
+  readLoginInput() {
+    return {
+      email: this.loginEmailInput.value,
+      password: this.loginPasswordInput.value
+    };
+  }
+
+  renderAccount(user) {
+    this.currentUser = user;
+    this.loginForm.hidden = Boolean(user);
+    const isStaff = Boolean(user && ["staff", "admin"].includes(user.role));
+    this.renterDashboard.hidden = !user || isStaff;
+    this.staffDashboard.hidden = !isStaff;
+    this.accountLayout.classList.toggle("is-dashboard", Boolean(user));
+    this.renterOnlySections.forEach((section) => {
+      section.hidden = isStaff;
+    });
+    this.renterNavigationLinks.forEach((link) => {
+      link.hidden = isStaff;
+    });
+    this.bookingLoginHint.hidden = Boolean(user) || !this.hasEstimate;
+    if (user) {
+      const accountType = isStaff ? "Staff" : "Renter";
+      (isStaff ? this.staffDashboardTitle : this.renterDashboardTitle).textContent =
+        `${user.name} · ${accountType}`;
+      this.loginPasswordInput.value = "";
+      this.loginMessage.textContent = "";
+    } else {
+      this.renterDashboardTitle.textContent = "";
+      this.staffDashboardTitle.textContent = "";
+      this.renterBookingsList.replaceChildren();
+      this.staffBookingsList.replaceChildren();
+      this.staffFleetList.replaceChildren();
+    }
+  }
+
+  showLoginMessage(message, isError = true) {
+    this.loginMessage.textContent = message;
+    this.loginMessage.classList.toggle("is-error", isError);
+  }
+
+  showDashboardMessage(role, message, isError = false) {
+    const target = role === "staff" || role === "admin"
+      ? this.staffDashboardMessage
+      : this.renterDashboardMessage;
+    target.textContent = message;
+    target.classList.toggle("is-error", isError);
+  }
+
+  setBookingsLoading(role, isLoading) {
+    const target = role === "staff" || role === "admin"
+      ? this.staffBookingsLoading
+      : this.renterBookingsLoading;
+    target.hidden = !isLoading;
+  }
+
+  renderRenterBookings(bookings) {
+    this.renterBookingsList.replaceChildren();
+    if (bookings.length === 0) {
+      const item = document.createElement("li");
+      item.textContent = "No bookings yet. Submit a vehicle request to see it here.";
+      this.renterBookingsList.append(item);
+      return;
+    }
+
+    bookings.forEach((booking) => {
+      const item = document.createElement("li");
+      const dateRange = `${this.formatDate(booking.startDate)} – ${this.formatDate(booking.endDate)}`;
+      const driverText = booking.withDriver ? "with driver" : "self-drive";
+      item.textContent =
+        `#${booking.id} · ${booking.vehicleName} · ${dateRange} · ${booking.days} ${booking.days === 1 ? "day" : "days"} · ${driverText} · ${this.formatCurrency(booking.grandTotal)} · ${booking.status}`;
+      this.renterBookingsList.append(item);
+    });
+  }
+
+  renderStaffBookings(bookings) {
+    this.staffBookingsList.replaceChildren();
+    if (bookings.length === 0) {
+      const item = document.createElement("li");
+      item.textContent = "There are no booking requests yet.";
+      this.staffBookingsList.append(item);
+      return;
+    }
+
+    const statuses = ["pending", "approved", "rejected", "confirmed", "cancelled"];
+    bookings.forEach((booking) => {
+      const item = document.createElement("li");
+      const details = document.createElement("p");
+      const dateRange = `${this.formatDate(booking.startDate)} – ${this.formatDate(booking.endDate)}`;
+      details.textContent =
+        `#${booking.id} · ${booking.renterName} (${booking.renterEmail}) · ${booking.vehicleName} · ${dateRange} · ${booking.days} ${booking.days === 1 ? "day" : "days"} · ${booking.withDriver ? "with driver" : "self-drive"} · ${this.formatCurrency(booking.grandTotal)} · ${booking.status}`;
+
+      const controls = document.createElement("div");
+      controls.className = "staff-booking-controls";
+      const label = document.createElement("label");
+      label.textContent = "Status";
+      const select = document.createElement("select");
+      select.className = "booking-status-select";
+      select.dataset.bookingId = String(booking.id);
+      select.setAttribute("aria-label", `Status for booking ${booking.id}`);
+      statuses.forEach((status) => {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+        select.append(option);
+      });
+      select.value = booking.status;
+      const button = document.createElement("button");
+      button.className = "button button-secondary booking-status-save";
+      button.type = "button";
+      button.dataset.bookingId = String(booking.id);
+      button.textContent = "Update status";
+      label.append(select);
+      controls.append(label, button);
+      item.append(details, controls);
+      this.staffBookingsList.append(item);
+    });
+  }
+
+  renderStaffFleet(vehicles) {
+    this.staffFleetList.replaceChildren();
+    vehicles.forEach((vehicle) => {
+      const item = document.createElement("li");
+      const name = document.createElement("span");
+      name.textContent = `${vehicle.name} · ${vehicle.category}`;
+      const label = document.createElement("label");
+      label.className = "fleet-availability-control";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = vehicle.available;
+      checkbox.dataset.vehicleId = String(vehicle.id);
+      checkbox.setAttribute("aria-label", `Set ${vehicle.name} available`);
+      label.append(checkbox, document.createTextNode(" Available"));
+      const button = document.createElement("button");
+      button.className = "button button-secondary fleet-availability-save";
+      button.type = "button";
+      button.dataset.vehicleId = String(vehicle.id);
+      button.textContent = "Save";
+      item.append(name, label, button);
+      this.staffFleetList.append(item);
+    });
+  }
+
+  showBookingsError(role, message) {
+    const list = role === "staff" || role === "admin"
+      ? this.staffBookingsList
+      : this.renterBookingsList;
+    list.replaceChildren();
+    const item = document.createElement("li");
+    item.textContent = message;
+    list.append(item);
+  }
+
+  showBookingMessage(message, isError = false) {
+    this.bookingMessage.textContent = message;
+    this.bookingMessage.classList.toggle("is-error", isError);
+  }
+
+  setBookingSubmitting(isSubmitting) {
+    this.requestBookingButton.disabled = isSubmitting;
+    this.requestBookingButton.textContent = isSubmitting ? "Submitting..." : "Request this booking";
+  }
+
+  readAvailability(vehicleId) {
+    const checkbox = this.staffFleetList.querySelector(
+      `input[data-vehicle-id="${Number(vehicleId)}"]`
+    );
+    return checkbox ? checkbox.checked : null;
   }
 
   setFooterYear(year) {

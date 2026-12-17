@@ -14,6 +14,7 @@
       <a class="brand" href="#home" aria-label="Cartonio home">Cartonio<span>.</span></a>
       <div class="nav-links">
         <a href="#fleet">Fleet</a>
+        <a href="#account">Account</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#about">About</a>
       </div>
@@ -100,6 +101,85 @@
         <div id="estimate-summary" class="estimate-summary" aria-live="polite" hidden>
           <p id="estimate-dates" class="estimate-dates"></p>
           <dl id="estimate-breakdown" class="estimate-breakdown"></dl>
+          <div class="booking-action">
+            <button class="button button-primary" id="request-booking" type="button" hidden>Request this booking</button>
+            <p id="booking-login-hint" class="booking-login-hint" hidden>Sign in to request this booking.</p>
+            <p id="booking-message" class="booking-message" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="account-section section" id="account">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Cartonio account</p>
+            <h2>Cartonio account</h2>
+          </div>
+          <p>Sign in to open your renter or staff dashboard.</p>
+        </div>
+        <div class="account-layout">
+          <form class="account-card login-form" id="login-form" novalidate>
+            <h3>Demo login</h3>
+            <div class="form-field">
+              <label for="login-email">Email</label>
+              <input id="login-email" name="email" type="email" autocomplete="username" required>
+            </div>
+            <div class="form-field">
+              <label for="login-password">Password</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <button class="button button-primary" type="submit">Sign in</button>
+            <p id="login-message" class="account-message" role="alert" aria-live="polite"></p>
+            <div class="demo-credentials">
+              <p><strong>Renter:</strong> renter@cartonio.local / MatiRide123!</p>
+              <p><strong>Staff:</strong> staff@cartonio.local / MatiStaff123!</p>
+              <small>Demo accounts are for local class testing only.</small>
+            </div>
+          </form>
+
+          <section class="dashboard account-card renter-dashboard" id="renter-dashboard" aria-labelledby="renter-dashboard-title" hidden>
+            <div class="account-header">
+              <div>
+                <p class="eyebrow">Renter dashboard</p>
+                <h3 id="renter-dashboard-title"></h3>
+              </div>
+              <button class="button button-secondary" id="logout-button" type="button">Sign out</button>
+            </div>
+            <p>Browse Mati City rides, compare self-drive and driver-included PHP rates, and request a rental.</p>
+            <div class="dashboard-shortcuts">
+              <a class="button button-secondary" href="#fleet">Browse vehicles</a>
+              <a class="button button-secondary" href="#estimator">Create estimate</a>
+            </div>
+            <p id="renter-dashboard-message" class="account-message" role="status" aria-live="polite"></p>
+            <div>
+              <h4>My booking requests</h4>
+              <p id="renter-bookings-loading" class="bookings-loading" role="status" hidden>Loading your bookings...</p>
+              <ul id="renter-bookings-list" class="bookings-list"></ul>
+            </div>
+          </section>
+
+          <section class="dashboard account-card staff-dashboard" id="staff-dashboard" aria-labelledby="staff-dashboard-title" hidden>
+            <div class="account-header">
+              <div>
+                <p class="eyebrow">Admin / staff dashboard</p>
+                <h3 id="staff-dashboard-title"></h3>
+              </div>
+              <button class="button button-secondary" id="staff-logout-button" type="button">Sign out</button>
+            </div>
+            <p id="staff-dashboard-message" class="account-message" role="status" aria-live="polite"></p>
+            <div>
+              <h4>Incoming booking requests</h4>
+              <p id="staff-bookings-loading" class="bookings-loading" role="status" hidden>Loading all bookings...</p>
+              <ul id="staff-bookings-list" class="bookings-list staff-bookings-list"></ul>
+            </div>
+            <div>
+              <h4>Fleet availability</h4>
+              <p class="dashboard-help">Update whether each vehicle can be requested by renters.</p>
+              <ul id="staff-fleet-list" class="staff-fleet-list"></ul>
+            </div>
+          </section>
         </div>
       </div>
     </section>

@@ -11,3 +11,7 @@ Reviewed and cleaned the MVC implementation without changing core Cartonio featu
 ## Activity 5: Backend & REST API Integration
 
 Added an Express server that serves the Cartonio front-end and provides `/api/vehicles`, `/api/estimates`, and in-memory `/api/bookings` endpoints. Fleet and estimate requests now pass through the frontend Model using `fetch()` and `async/await`. The front-end retains cached fleet fallback data if the API is unavailable and includes loading/error states. Server-side validation returns clear 400 and 404 responses. No database or backend framework beyond Express was introduced.
+
+## Activity 6 Update: Role-Based Dashboards
+
+Separated signed-in renter and staff dashboards. Renters can browse and estimate local rides, request bookings, and view their own requests; staff can review all bookings, persist approved/rejected/status changes, and manage vehicle availability. Added server-side staff authorization for management APIs, normalized legacy customer logins to the renter role, and migrated SQLite booking status constraints to support the new statuses.

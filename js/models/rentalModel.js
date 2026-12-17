@@ -2,13 +2,13 @@
 // It has no document access or DOM rendering responsibilities.
 
 export const vehicleFleet = [
-  { id: 1, name: "Honda Click 125", category: "Motorcycle", subType: "Automatic scooter", capacity: "2 seats", dailyRate: 900, driverFee: 300, available: true, icon: "🛵" },
-  { id: 2, name: "Yamaha NMAX", category: "Motorcycle", subType: "Automatic scooter", capacity: "2 seats", dailyRate: 1300, driverFee: 300, available: true, icon: "🏍️" },
-  { id: 3, name: "Mati Bao-Bao", category: "Bao-Bao", subType: "Local utility cab", capacity: "6 seats", dailyRate: 1500, driverFee: 300, available: true, icon: "🛺" },
-  { id: 4, name: "City E-Bike", category: "E-Bike", subType: "Electric city ride", capacity: "2 seats", dailyRate: 700, driverFee: 300, available: true, icon: "🚲" },
-  { id: 5, name: "Toyota Vios", category: "Four-Wheels", subType: "Sedan · Automatic", capacity: "5 seats", dailyRate: 2500, driverFee: 500, available: true, icon: "🚗" },
-  { id: 6, name: "Toyota Fortuner", category: "Four-Wheels", subType: "SUV · Automatic", capacity: "7 seats", dailyRate: 4500, driverFee: 800, available: true, icon: "🚙" },
-  { id: 7, name: "Toyota Hiace", category: "Four-Wheels", subType: "Passenger van · Manual", capacity: "12 seats", dailyRate: 4000, driverFee: 800, available: false, icon: "🚐" }
+  { id: 1, name: "Honda Click 125", category: "Motorcycle", subType: "Automatic scooter", capacity: "2 seats", dailyRate: 900, driverFee: 300, available: true, icon: "🛵", image: "/img/hondaclick125.jpg" },
+  { id: 2, name: "Yamaha NMAX", category: "Motorcycle", subType: "Automatic scooter", capacity: "2 seats", dailyRate: 1300, driverFee: 300, available: true, icon: "🏍️", image: "/img/yamaha%20nmax.jpg" },
+  { id: 3, name: "Mati Bao-Bao", category: "Bao-Bao", subType: "Local utility cab", capacity: "6 seats", dailyRate: 1500, driverFee: 300, available: true, icon: "🛺", image: "/img/mati%20baobao.jpg" },
+  { id: 4, name: "City E-Bike", category: "E-Bike", subType: "Electric city ride", capacity: "2 seats", dailyRate: 700, driverFee: 300, available: true, icon: "🚲", image: "/img/city%20e%20bike.jpg" },
+  { id: 5, name: "Toyota Vios", category: "Four-Wheels", subType: "Sedan · Automatic", capacity: "5 seats", dailyRate: 2500, driverFee: 500, available: true, icon: "🚗", image: "/img/toyota%20vios.jpg" },
+  { id: 6, name: "Toyota Fortuner", category: "Four-Wheels", subType: "SUV · Automatic", capacity: "7 seats", dailyRate: 4500, driverFee: 800, available: true, icon: "🚙", image: "/img/toyota%20fortuner.jpg" },
+  { id: 7, name: "Toyota Hiace", category: "Four-Wheels", subType: "Passenger van · Manual", capacity: "12 seats", dailyRate: 4000, driverFee: 800, available: false, icon: "🚐", image: "/img/toyota%20hiace.jpg" }
 ];
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -119,4 +119,52 @@ export async function fetchEstimate(input) {
     throw error;
   }
   return data;
+}
+
+// API helpers keep session cookies on same-origin requests and return server messages on errors.
+async function requestApi(url, { method = "GET", body } = {}) {
+  const options = { method, credentials: "same-origin" };
+  if (body !== undefined) {
+    options.headers = { "Content-Type": "application/json" };
+    options.body = JSON.stringify(body);
+  }
+
+  const response = await fetch(url, options);
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.message || "The request could not be completed.");
+  return data;
+}
+
+export async function fetchCurrentUser() {
+  return requestApi("/api/auth/me");
+}
+
+export async function login(input) {
+  return requestApi("/api/auth/login", { method: "POST", body: input });
+}
+
+export async function logout() {
+  return requestApi("/api/auth/logout", { method: "POST", body: {} });
+}
+
+export async function fetchBookings() {
+  return requestApi("/api/bookings");
+}
+
+export async function createBooking(input) {
+  return requestApi("/api/bookings", { method: "POST", body: input });
+}
+
+export async function saveBookingStatus(bookingId, status) {
+  return requestApi(`/api/bookings/${bookingId}/status`, {
+    method: "PATCH",
+    body: { status }
+  });
+}
+
+export async function saveVehicleAvailability(vehicleId, available) {
+  return requestApi(`/api/vehicles/${vehicleId}/availability`, {
+    method: "PATCH",
+    body: { available }
+  });
 }

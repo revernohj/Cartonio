@@ -16,6 +16,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -269,9 +273,32 @@ a:focus-visible {
 
 .vehicle-art {
   display: grid;
-  min-height: 150px;
+  position: relative;
+  height: 180px;
+  min-height: 0;
+  overflow: hidden;
   place-items: center;
   background: var(--seafoam);
+}
+
+.vehicle-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: var(--white);
+  object-fit: contain;
+}
+
+.vehicle-art-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 4.1rem;
+  filter: drop-shadow(0 8px 8px rgba(23, 60, 61, 0.13));
 }
 
 .vehicle-art span {
@@ -531,6 +558,231 @@ a:focus-visible {
   font-size: 1.08rem;
 }
 
+.booking-action {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 20px;
+}
+
+.booking-action .button {
+  cursor: pointer;
+}
+
+.booking-login-hint,
+.booking-message,
+.account-message {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.booking-message.is-error,
+.account-message.is-error {
+  color: #813d30;
+}
+
+.booking-action button:disabled,
+.login-form button:disabled,
+.user-panel button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.account-section {
+  background: #f5f8f4;
+}
+
+.account-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 22px;
+}
+
+.account-layout.is-dashboard {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.account-card {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.account-card h3,
+.account-card h4 {
+  margin: 0;
+}
+
+.login-form .button,
+.button-secondary,
+.staff-booking-controls button,
+.staff-fleet-list button {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.button-secondary {
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--white);
+}
+
+.button-secondary:hover {
+  border-color: var(--teal);
+  color: var(--teal-dark);
+}
+
+.demo-credentials {
+  padding: 13px;
+  border-radius: 10px;
+  color: var(--muted);
+  background: #f3f6f2;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.demo-credentials p {
+  margin: 0 0 5px;
+}
+
+.demo-credentials small {
+  display: block;
+  margin-top: 8px;
+}
+
+.account-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.account-header .eyebrow {
+  margin-bottom: 4px;
+}
+
+.account-header h3 {
+  overflow-wrap: anywhere;
+}
+
+.bookings-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bookings-list li {
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.dashboard > p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.dashboard-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.staff-bookings-list li {
+  display: grid;
+  gap: 12px;
+}
+
+.staff-bookings-list li > p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.staff-booking-controls {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.staff-booking-controls label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.staff-booking-controls select {
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--white);
+  font: inherit;
+}
+
+.staff-fleet-list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.staff-fleet-list li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.staff-fleet-list li > span {
+  flex: 1 1 220px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.fleet-availability-control {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.fleet-availability-control input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--teal);
+}
+
+.dashboard-help {
+  margin: 5px 0 12px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.bookings-loading {
+  margin: 0;
+  color: var(--muted);
+}
+
 .how-section {
   background: var(--sand);
 }
@@ -616,6 +868,10 @@ a:focus-visible {
     gap: 32px;
   }
 
+  .account-layout {
+    grid-template-columns: 1fr;
+  }
+
   .hero-sun {
     right: -70px;
     opacity: 0.65;
@@ -632,8 +888,10 @@ a:focus-visible {
   }
 
   .nav-links {
-    gap: 13px;
-    font-size: 0.78rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    font-size: 0.72rem;
   }
 
   .hero {
@@ -668,7 +926,8 @@ a:focus-visible {
   }
 
   .vehicle-art {
-    min-height: 135px;
+    height: 160px;
+    min-height: 0;
   }
 
   .footer-content {
