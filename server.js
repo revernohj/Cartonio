@@ -18,6 +18,10 @@ const sessionSecret = process.env.SESSION_SECRET
   || (process.env.NODE_ENV === "production" ? "" : "cartonio-local-demo-secret-change-before-deploy");
 if (!sessionSecret) throw new Error("Set SESSION_SECRET before starting Cartonio in production.");
 
+if (process.env.NODE_ENV === "production") {
+  app.set("trust proxy", 1);
+}
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(session({
