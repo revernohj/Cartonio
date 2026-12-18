@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS users (
   name TEXT NOT NULL,
   email TEXT NOT NULL UNIQUE COLLATE NOCASE,
   password_hash TEXT NOT NULL,
-  role TEXT NOT NULL CHECK (role IN ('customer', 'staff')),
+  role TEXT NOT NULL CHECK (role IN ('customer', 'renter', 'staff')),
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 

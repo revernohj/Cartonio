@@ -639,24 +639,6 @@ a:focus-visible {
   color: var(--teal-dark);
 }
 
-.demo-credentials {
-  padding: 13px;
-  border-radius: 10px;
-  color: var(--muted);
-  background: #f3f6f2;
-  font-size: 0.82rem;
-  overflow-wrap: anywhere;
-}
-
-.demo-credentials p {
-  margin: 0 0 5px;
-}
-
-.demo-credentials small {
-  display: block;
-  margin-top: 8px;
-}
-
 .account-header {
   display: flex;
   align-items: center;

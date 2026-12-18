@@ -10,6 +10,7 @@ import {
   fetchEstimate,
   fetchCurrentUser,
   login,
+  register,
   logout,
   fetchBookings,
   createBooking,
@@ -96,7 +97,15 @@ export class RentalController {
 
     this.view.loginForm.addEventListener("submit", (event) => {
       event.preventDefault();
-      void this.processLogin();
+      if (this.view.authMode === "register") {
+        void this.processRegistration();
+      } else {
+        void this.processLogin();
+      }
+    });
+
+    this.view.authModeToggle.addEventListener("click", () => {
+      this.view.setAuthMode(this.view.authMode === "login" ? "register" : "login");
     });
 
     this.view.renterLogoutButton.addEventListener("click", () => {
@@ -211,6 +220,19 @@ export class RentalController {
       if (["staff", "admin"].includes(user.role)) {
         this.view.renderStaffFleet(this.model.vehicles);
       }
+    } catch (error) {
+      this.view.showLoginMessage(error.message, true);
+    }
+  }
+
+  async processRegistration() {
+    this.view.showLoginMessage("");
+    try {
+      const { user } = await register(this.view.readRegistrationInput());
+      this.currentUser = user;
+      this.view.renderAccount(user);
+      this.view.showDashboardMessage("renter", "Your renter account is ready.");
+      await this.loadBookings();
     } catch (error) {
       this.view.showLoginMessage(error.message, true);
     }

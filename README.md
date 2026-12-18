@@ -56,6 +56,7 @@ Cartonio/
 
 - `GET /api/vehicles` reads the fleet from SQLite; optional `?category=Motorcycle` filters it.
 - `POST /api/estimates` validates and saves a rental estimate. `GET /api/estimates` lists the signed-in user's estimates; staff can view all.
+- `POST /api/auth/register` creates a renter account and signs the renter in. Registration accepts a name, email, and password; staff accounts cannot be created through this endpoint.
 - `POST /api/auth/login`, `POST /api/auth/logout`, and `GET /api/auth/me` manage the login session.
 - Logins return the `renter` or `staff` role. The front end shows renters the fleet estimator and their own bookings; staff see the booking/fleet management dashboard.
 - `POST /api/bookings` saves an authenticated booking request and `GET /api/bookings` lists the renter's bookings. Staff accounts can view all bookings.

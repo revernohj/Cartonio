@@ -70,6 +70,38 @@ function migrateBookingStatuses() {
   }
 }
 
+function migrateUserRoles() {
+  const definition = db.prepare(`
+    SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'users'
+  `).get();
+  if (!definition || definition.sql.includes("'renter'")) return;
+
+  db.exec("PRAGMA foreign_keys = OFF;");
+  try {
+    withTransaction(() => {
+      db.exec(`
+        CREATE TABLE users_new (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          name TEXT NOT NULL,
+          email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+          password_hash TEXT NOT NULL,
+          role TEXT NOT NULL CHECK (role IN ('customer', 'renter', 'staff')),
+          created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
+        INSERT INTO users_new (id, name, email, password_hash, role, created_at)
+        SELECT id, name, email, password_hash,
+          CASE role WHEN 'customer' THEN 'renter' ELSE role END,
+          created_at
+        FROM users;
+        DROP TABLE users;
+        ALTER TABLE users_new RENAME TO users;
+      `);
+    });
+  } finally {
+    db.exec("PRAGMA foreign_keys = ON;");
+  }
+}
+
 function migrateVehicleImages() {
   const columns = db.prepare("PRAGMA table_info(vehicles)").all();
   if (!columns.some((column) => column.name === "image")) {
@@ -82,6 +114,7 @@ function migrateVehicleImages() {
 
 db.exec("CREATE INDEX IF NOT EXISTS idx_estimates_user_id ON estimates(user_id)");
 migrateBookingStatuses();
+migrateUserRoles();
 migrateVehicleImages();
 
 const vehicleSelect = `
@@ -142,7 +175,7 @@ async function seedInitialData() {
       name: "Mati Demo Renter",
       email: process.env.DEMO_RENTER_EMAIL || "renter@cartonio.local",
       password: process.env.DEMO_RENTER_PASSWORD || "MatiRide123!",
-      role: "customer"
+      role: "renter"
     },
     {
       name: "Cartonio Demo Staff",

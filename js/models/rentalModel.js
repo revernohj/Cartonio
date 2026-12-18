@@ -143,6 +143,10 @@ export async function login(input) {
   return requestApi("/api/auth/login", { method: "POST", body: input });
 }
 
+export async function register(input) {
+  return requestApi("/api/auth/register", { method: "POST", body: input });
+}
+
 export async function logout() {
   return requestApi("/api/auth/logout", { method: "POST", body: {} });
 }

@@ -117,26 +117,26 @@
             <p class="eyebrow">Cartonio account</p>
             <h2>Cartonio account</h2>
           </div>
-          <p>Sign in to open your renter or staff dashboard.</p>
+          <p>Renters can create an account. Staff can sign in to manage bookings.</p>
         </div>
         <div class="account-layout">
           <form class="account-card login-form" id="login-form" novalidate>
-            <h3>Demo login</h3>
+            <h3 id="auth-form-title">Sign in</h3>
+            <div class="form-field" id="register-name-field" hidden>
+              <label for="register-name">Full name</label>
+              <input id="register-name" name="name" type="text" autocomplete="name" maxlength="120">
+            </div>
             <div class="form-field">
               <label for="login-email">Email</label>
-              <input id="login-email" name="email" type="email" autocomplete="username" required>
+              <input id="login-email" name="email" type="email" autocomplete="email" maxlength="254" required>
             </div>
             <div class="form-field">
               <label for="login-password">Password</label>
-              <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
             </div>
-            <button class="button button-primary" type="submit">Sign in</button>
+            <button class="button button-primary" id="auth-submit" type="submit">Sign in</button>
             <p id="login-message" class="account-message" role="alert" aria-live="polite"></p>
-            <div class="demo-credentials">
-              <p><strong>Renter:</strong> renter@cartonio.local / MatiRide123!</p>
-              <p><strong>Staff:</strong> staff@cartonio.local / MatiStaff123!</p>
-              <small>Demo accounts are for local class testing only.</small>
-            </div>
+            <button class="button button-secondary" id="auth-mode-toggle" type="button">Create a renter account</button>
           </form>
 
           <section class="dashboard account-card renter-dashboard" id="renter-dashboard" aria-labelledby="renter-dashboard-title" hidden>
@@ -209,7 +209,7 @@
     <div class="container footer-content">
       <a class="brand brand-footer" href="#home">Cartonio<span>.</span></a>
       <p>Local rides. Mati-sized adventures.</p>
-      <small>&copy; <span id="current-year"></span> Cartonio. Activity 5 demo.</small>
+      <small>&copy; <span id="current-year"></span> Cartonio. Mati City Vehicle Rental.</small>
     </div>
   </footer>
 </body>

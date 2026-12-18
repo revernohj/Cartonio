@@ -24,6 +24,11 @@ export class RentalView {
     this.fleetLoading = document.querySelector("#fleet-loading");
     this.accountLayout = document.querySelector(".account-layout");
     this.loginForm = document.querySelector("#login-form");
+    this.authFormTitle = document.querySelector("#auth-form-title");
+    this.authSubmitButton = document.querySelector("#auth-submit");
+    this.authModeToggle = document.querySelector("#auth-mode-toggle");
+    this.registerNameField = document.querySelector("#register-name-field");
+    this.registerNameInput = document.querySelector("#register-name");
     this.loginEmailInput = document.querySelector("#login-email");
     this.loginPasswordInput = document.querySelector("#login-password");
     this.loginMessage = document.querySelector("#login-message");
@@ -44,6 +49,7 @@ export class RentalView {
     this.bookingLoginHint = document.querySelector("#booking-login-hint");
     this.bookingMessage = document.querySelector("#booking-message");
     this.currentUser = null;
+    this.authMode = "login";
     this.hasEstimate = false;
     this.currencyFormatter = new Intl.NumberFormat("en-PH", {
       style: "currency",
@@ -237,6 +243,27 @@ export class RentalView {
     };
   }
 
+  readRegistrationInput() {
+    return {
+      name: this.registerNameInput.value,
+      ...this.readLoginInput()
+    };
+  }
+
+  setAuthMode(mode) {
+    this.authMode = mode;
+    const isRegistering = mode === "register";
+    this.authFormTitle.textContent = isRegistering ? "Create your renter account" : "Sign in";
+    this.authSubmitButton.textContent = isRegistering ? "Create account" : "Sign in";
+    this.authModeToggle.textContent = isRegistering
+      ? "Already have an account? Sign in"
+      : "Create a renter account";
+    this.registerNameField.hidden = !isRegistering;
+    this.registerNameInput.required = isRegistering;
+    this.loginPasswordInput.autocomplete = isRegistering ? "new-password" : "current-password";
+    this.showLoginMessage("");
+  }
+
   renderAccount(user) {
     this.currentUser = user;
     this.loginForm.hidden = Boolean(user);
@@ -256,6 +283,7 @@ export class RentalView {
       (isStaff ? this.staffDashboardTitle : this.renterDashboardTitle).textContent =
         `${user.name} · ${accountType}`;
       this.loginPasswordInput.value = "";
+      this.registerNameInput.value = "";
       this.loginMessage.textContent = "";
     } else {
       this.renterDashboardTitle.textContent = "";
